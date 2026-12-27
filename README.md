@@ -3,7 +3,7 @@
 Plugin para o Claude que ajuda quem criou um app com IA (Lovable, Bolt, Claude,
 Cursor e parecidos) a colocá-lo na internet com segurança, mesmo sem saber programar.
 
-**Versão 0.3, em teste.** Use com projetos de exemplo antes de usar com um app importante.
+**Versão 0.4, em teste.** Use com projetos de exemplo antes de usar com um app importante.
 
 ## O que ele faz
 
@@ -28,6 +28,7 @@ exatamente onde preencher, nas páginas oficiais.
 | Diagnóstico de apps Next.js, Vite + React e páginas com funções `api/` | Pronto |
 | Abrir o ZIP do projeto com segurança | Pronto |
 | Criar o repositório privado para você | Em teste |
+| Usar pelo chat comum do Claude, inclusive no celular | Teste fechado |
 | Conferência de build, testes e vulnerabilidades no seu GitHub | Em teste |
 | Publicação na Vercel | Em teste |
 | Publicação na Cloudflare Pages (Vite e páginas estáticas) | Em teste |
@@ -54,7 +55,7 @@ Depois anexe o ZIP do seu app e peça, por exemplo: "quero publicar meu app".
 
 ## Do que você precisa
 
-- Um plano do Claude que inclua o Claude Code (Pro, Max, Ultra, Team ou Enterprise com
+- Até o chat comum abrir para todos, um plano do Claude que inclua o Claude Code (Pro, Max, Ultra, Team ou Enterprise com
   acesso ao Claude Code). Pelo navegador, o Claude Code não exige instalar nada.
 - Uma conta no GitHub. Para publicar, uma conta na Vercel ou na Cloudflare e, se o app
   guardar dados, uma no Supabase. Os planos grátis têm limites: o da Vercel é só para uso
@@ -68,7 +69,11 @@ Depois anexe o ZIP do seu app e peça, por exemplo: "quero publicar meu app".
   do ZIP para uma pasta nova.
 - **Cria no seu GitHub, com o seu aceite:** um repositório privado com os arquivos do projeto.
 - **Não lê:** arquivos `.env`, chaves, certificados e credenciais.
-- **Não envia nada ao autor do plugin.** Não há servidor, cadastro, métricas ou rastreio.
+- **O plugin não envia nada ao autor.** Não há cadastro, métricas ou rastreio.
+- **No chat comum**, usa o conector Agente Publicador, que é um servidor do autor, em teste fechado.
+  O ZIP é aberto no seu aparelho e os arquivos passam pelo servidor até o seu GitHub, sem ficar
+  guardados. O servidor guarda cifrado o acesso ao seu GitHub, que você pode revogar quando quiser.
+  No Claude Code, esse servidor não é usado.
 - O conteúdo do projeto é processado pelo Claude, na sua conta, conforme os termos da
   Anthropic. Se você aceitar, o plugin adiciona ao seu repositório um arquivo do GitHub
   Actions que roda build e testes na sua conta do GitHub, sem acesso a segredos.

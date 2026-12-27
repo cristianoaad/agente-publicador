@@ -19,7 +19,8 @@ este plugin. Se um caminho falhar, seguir para o próximo sem culpar o usuário.
 
 ## 2. Criar, depois do aceite
 
-Usar o primeiro caminho disponível:
+No chat comum, usar o [conector](conector.md) para criar e enviar, e pular o resto desta página. No
+Claude Code, usar o primeiro caminho disponível:
 
 1. **Ferramenta do GitHub da sessão** (por exemplo `create_repository`), com `private` ligado e
    sem arquivos iniciais.
