@@ -3,14 +3,15 @@
 Plugin para o Claude que ajuda quem criou um app com IA (Lovable, Bolt, Claude,
 Cursor e parecidos) a colocá-lo na internet com segurança, mesmo sem saber programar.
 
-**Versão 0.2, em teste.** Use com projetos de exemplo antes de usar com um app importante.
+**Versão 0.3, em teste.** Use com projetos de exemplo antes de usar com um app importante.
 
 ## O que ele faz
 
-1. Lê os arquivos do projeto e faz um diagnóstico, sem executar nada.
+1. Recebe o ZIP, a pasta ou o repositório do projeto e faz um diagnóstico, sem executar nada.
 2. Explica em linguagem simples o que está pronto e o que falta.
 3. Ajuda a escolher onde publicar e onde guardar os dados.
-4. Prepara os ajustes em um *pull request* no seu GitHub.
+4. Cria um repositório privado no seu GitHub, se você ainda não tiver, e prepara os ajustes em
+   um *pull request*.
 5. **Você** revisa e faz o merge. O agente nunca faz merge por você.
 6. Cria o que falta nas suas contas, pelos conectores oficiais, e confere o resultado.
 
@@ -25,6 +26,8 @@ exatamente onde preencher, nas páginas oficiais.
 | Parte | Estado |
 | --- | --- |
 | Diagnóstico de apps Next.js, Vite + React e páginas com funções `api/` | Pronto |
+| Abrir o ZIP do projeto com segurança | Pronto |
+| Criar o repositório privado para você | Em teste |
 | Conferência de build, testes e vulnerabilidades no seu GitHub | Em teste |
 | Publicação na Vercel | Em teste |
 | Publicação na Cloudflare Pages (Vite e páginas estáticas) | Em teste |
@@ -34,13 +37,20 @@ exatamente onde preencher, nas páginas oficiais.
 
 ## Como instalar
 
-No Claude Code:
+**Pelo navegador, sem instalar nada:**
+
+1. Abra [claude.ai/customize/plugins](https://claude.ai/customize/plugins), clique em **Add** e em
+   **Add marketplace**.
+2. Digite `cristianoaad/agente-publicador` e adicione o plugin.
+3. Abra [claude.ai/code](https://claude.ai/code) e comece uma sessão nova, sem repositório.
+
+**No Claude Code do computador:**
 
 ```
 /plugin install agente-publicador --marketplace cristianoaad/agente-publicador
 ```
 
-Depois peça, por exemplo: "quero publicar meu app".
+Depois anexe o ZIP do seu app e peça, por exemplo: "quero publicar meu app".
 
 ## Do que você precisa
 
@@ -53,8 +63,10 @@ Depois peça, por exemplo: "quero publicar meu app".
 
 ## O que ele executa, lê e envia
 
-- **Executa:** um script Python, `diagnostico.py`, que só usa a biblioteca padrão. Ele lê a
-  pasta do projeto, não grava arquivos e não acessa a internet.
+- **Executa:** dois scripts Python que só usam a biblioteca padrão e não acessam a internet.
+  `diagnostico.py` lê a pasta do projeto e não grava arquivos. `abrir_zip.py` copia os arquivos
+  do ZIP para uma pasta nova.
+- **Cria no seu GitHub, com o seu aceite:** um repositório privado com os arquivos do projeto.
 - **Não lê:** arquivos `.env`, chaves, certificados e credenciais.
 - **Não envia nada ao autor do plugin.** Não há servidor, cadastro, métricas ou rastreio.
 - O conteúdo do projeto é processado pelo Claude, na sua conta, conforme os termos da
