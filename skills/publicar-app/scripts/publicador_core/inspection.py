@@ -31,7 +31,11 @@ from publicador_core.models import (
 from publicador_core.project_reader import ProjectReader, ProjectSnapshot, ReaderError
 
 _TOKEN = re.compile(
-    r"sk-(?:proj-|ant-)?[A-Za-z0-9_-]{12,}|AIza[A-Za-z0-9_-]{20,}|"
+    # Style names such as "task-list-container" also contain "sk-". Without a known prefix,
+    # only a mix of capitals and digits counts as a key.
+    r"(?<![A-Za-z0-9_-])sk-(?:(?:proj|ant)-|(?=[A-Za-z0-9_-]*[A-Z])(?=[A-Za-z0-9_-]*\d))"
+    r"[A-Za-z0-9_-]{12,}|"
+    r"AIza[A-Za-z0-9_-]{20,}|"
     r"gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
     r"sb_secret_[A-Za-z0-9_-]{12,}|GOCSPX-[A-Za-z0-9_-]{12,}|"
     r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"
