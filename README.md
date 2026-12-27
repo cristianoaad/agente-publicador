@@ -3,7 +3,7 @@
 Plugin para o Claude que ajuda quem criou um app com IA (Lovable, Bolt, Claude,
 Cursor e parecidos) a colocá-lo na internet com segurança, mesmo sem saber programar.
 
-**Versão 0.4, em teste.** Use com projetos de exemplo antes de usar com um app importante.
+**Versão 0.5, em teste.** Use com projetos de exemplo antes de usar com um app importante.
 
 ## O que ele faz
 
@@ -32,6 +32,7 @@ exatamente onde preencher, nas páginas oficiais.
 | Conferência de build, testes e vulnerabilidades no seu GitHub | Em teste |
 | Publicação na Vercel | Em teste |
 | Publicação na Cloudflare Pages (Vite e páginas estáticas) | Em teste |
+| Publicação na Cloudflare Workers, com banco D1 (só apps já feitos para ela) | Em teste |
 | Banco e login no Supabase (várias pessoas; senha, email, Google e outros) | Em teste |
 | Dados em planilha do Google | Ainda não |
 | Apps Script | Fora desta versão |

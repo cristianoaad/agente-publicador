@@ -36,8 +36,11 @@ no link do passo 1. O repositório precisa ser privado.
 
 - **Conferência automática:** o conector não grava em `.github/workflows/`. O build é conferido na
   prévia da hospedagem, que aparece no pull request. Dizer que os testes do app não rodaram.
-- **Hospedagem:** ligar a Vercel ou a Cloudflare ao repositório antes de pedir o merge, para a prévia
-  existir. Usar o conector oficial da hospedagem, se houver, ou guiar pela tela.
+- **Hospedagem:** o agente liga a Vercel ou a Cloudflare ao repositório antes de pedir o merge, pelo
+  conector oficial dela ([destinos e dados](destinos.md)). O usuário liga o conector em Conectores e
+  libera o repositório no app da hospedagem no GitHub; o resto não é tarefa dele.
+- **Números do repositório e da conta** que a hospedagem pede: `criar_repositorio` e
+  `consultar_pull_request` devolvem em `numeros`.
 - **Arquivos grandes** (como `package-lock.json`): não reescrever pela conversa. Escolher um ajuste que
   não dependa deles.
 

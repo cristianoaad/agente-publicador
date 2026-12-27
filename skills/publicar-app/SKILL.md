@@ -30,7 +30,9 @@ que vai acontecer.
 O agente configura; o usuário autoriza. Não entregar uma lista de tarefas quando um conector
 oficial puder fazer o trabalho. O usuário só precisa:
 
-1. **Conectar cada conta uma vez**, na tela oficial, quando o destino for escolhido.
+1. **Conectar cada conta uma vez**, na tela oficial, quando o destino for escolhido. Se o conector da
+   hospedagem não estiver ligado, pedir para ligar **antes** de propor os ajustes. Nunca responder com
+   "importe o repositório no painel" sem ter oferecido o conector.
 2. **Aceitar um plano único** (etapa 4) com tudo o que será criado.
 3. **Fazer o merge.**
 4. Só se o app precisar: digitar segredos na página do provedor e preencher o que nenhum
@@ -127,14 +129,17 @@ Mostrar um plano único e curto, e esperar o aceite antes de criar qualquer cois
 
 ### 6. Esperar a aprovação
 
+Antes de pedir o merge, deixar a hospedagem ligada ao repositório, conforme
+[destinos e dados](references/destinos.md). Assim o próprio merge publica, e o usuário não faz mais nada.
+
 Explicar como ver as conferências e fazer o merge. Se algo falhar, ler o erro, corrigir na
 mesma branch e enviar de novo. Parar aqui até o usuário dizer que fez o merge, e confirmar
 no GitHub que ele aconteceu.
 
 ### 7. Publicar
 
-Executar o plano aceito, seguindo [destinos e dados](references/destinos.md) e usando os
-conectores oficiais. Guiar pela tela só no passo que o conector não fizer. Publicar sempre a
+Com a hospedagem já ligada, acompanhar a publicação que o merge disparou. O que faltar do plano aceito,
+executar seguindo [destinos e dados](references/destinos.md) e usando os conectores oficiais. Guiar pela tela só no passo que o conector não fizer. Publicar sempre a
 partir da `main` do GitHub, nunca com arquivos soltos. Conferir a conta e a organização antes
 da primeira criação; se não forem as do plano, parar. Se uma criação terminar com resposta
 incerta, consultar o estado; não repetir.
