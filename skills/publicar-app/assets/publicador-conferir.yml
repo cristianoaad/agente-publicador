@@ -1,0 +1,57 @@
+# Gerado pelo Agente Publicador. Confere cada pull request: build, testes e
+# vulnerabilidades. Não usa segredos e não publica; quem publica é o seu merge.
+name: "Publicador: conferir"
+on:
+  pull_request: {}
+  workflow_dispatch: {}
+permissions: {}
+concurrency:
+  group: "publicador-conferir-${{ github.ref }}"
+  cancel-in-progress: true
+jobs:
+  conferir:
+    name: "Build e testes"
+    runs-on: "ubuntu-24.04"
+    timeout-minutes: 15
+    permissions:
+      contents: "read"
+    steps:
+      - name: "Baixar o código (v7.0.1)"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        with:
+          persist-credentials: false
+      - id: "install"
+        name: "Instalar dependências (com rede, sem scripts)"
+        env:
+          IMAGE: "docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb"
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges:true --pids-limit 512 --memory 4g -v "$PWD:/work" -w /work -e HOME=/tmp/home -e CI=1 -e NEXT_TELEMETRY_DISABLED=1 -e NPM_CONFIG_UPDATE_NOTIFIER=false --network bridge "$IMAGE" npm ci --ignore-scripts --no-audit --no-fund
+      - id: "build"
+        name: "Build (sem rede)"
+        env:
+          IMAGE: "docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb"
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges:true --pids-limit 512 --memory 4g -v "$PWD:/work" -w /work -e HOME=/tmp/home -e CI=1 -e NEXT_TELEMETRY_DISABLED=1 -e NPM_CONFIG_UPDATE_NOTIFIER=false --network none "$IMAGE" npm --ignore-scripts run build --if-present
+      - id: "test"
+        name: "Testes (sem rede)"
+        env:
+          IMAGE: "docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb"
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges:true --pids-limit 512 --memory 4g -v "$PWD:/work" -w /work -e HOME=/tmp/home -e CI=1 -e NEXT_TELEMETRY_DISABLED=1 -e NPM_CONFIG_UPDATE_NOTIFIER=false --network none "$IMAGE" npm --ignore-scripts run test --if-present
+  vulnerabilidades:
+    name: "Vulnerabilidades conhecidas"
+    runs-on: "ubuntu-24.04"
+    timeout-minutes: 10
+    permissions:
+      contents: "read"
+    steps:
+      - name: "Baixar o código (v7.0.1)"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        with:
+          persist-credentials: false
+      - id: "audit"
+        name: "Conferir pacotes (não executa o app)"
+        env:
+          IMAGE: "docker.io/library/node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb"
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges:true --pids-limit 512 --memory 4g -v "$PWD:/work" -w /work -e HOME=/tmp/home -e CI=1 -e NEXT_TELEMETRY_DISABLED=1 -e NPM_CONFIG_UPDATE_NOTIFIER=false --network bridge "$IMAGE" npm audit --package-lock-only --audit-level=high

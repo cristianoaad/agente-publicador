@@ -1,0 +1,8 @@
+{
+  "name": "agente-publicador",
+  "version": "0.2.0",
+  "description": "Leva um app feito com IA até a internet, com diagnóstico, explicação simples e sua aprovação no GitHub antes de publicar.",
+  "author": { "name": "cristianoaad", "url": "https://github.com/cristianoaad" },
+  "license": "FSL-1.1-ALv2",
+  "keywords": ["publicar", "deploy", "low-code", "vercel", "cloudflare", "supabase", "diagnostico"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "agente-publicador",
+  "description": "Plugin do Agente Publicador para publicar apps feitos com IA.",
+  "owner": { "name": "cristianoaad" },
+  "plugins": [
+    {
+      "name": "agente-publicador",
+      "source": "./",
+      "description": "Leva um app feito com IA até a internet, com diagnóstico, explicação simples e sua aprovação no GitHub antes de publicar."
+    }
+  ]
+}
