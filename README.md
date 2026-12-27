@@ -1,2 +1,75 @@
-# agente-publicador
-Plugin para o Claude que ajuda a publicar apps feitos com IA
+# Agente Publicador
+
+Plugin para o Claude que ajuda quem criou um app com IA (Lovable, Bolt, Claude,
+Cursor e parecidos) a colocá-lo na internet com segurança, mesmo sem saber programar.
+
+**Versão 0.2, em teste.** Use com projetos de exemplo antes de usar com um app importante.
+
+## O que ele faz
+
+1. Lê os arquivos do projeto e faz um diagnóstico, sem executar nada.
+2. Explica em linguagem simples o que está pronto e o que falta.
+3. Ajuda a escolher onde publicar e onde guardar os dados.
+4. Prepara os ajustes em um *pull request* no seu GitHub.
+5. **Você** revisa e faz o merge. O agente nunca faz merge por você.
+6. Cria o que falta nas suas contas, pelos conectores oficiais, e confere o resultado.
+
+## O que você faz
+
+Autoriza cada conta uma vez, aceita um plano com tudo o que será criado e faz o merge. O
+resto é com o agente. Se o app usar chaves secretas ou login com link por email, ele mostra
+exatamente onde preencher, nas páginas oficiais.
+
+## O que já funciona e o que ainda não
+
+| Parte | Estado |
+| --- | --- |
+| Diagnóstico de apps Next.js, Vite + React e páginas com funções `api/` | Pronto |
+| Conferência de build, testes e vulnerabilidades no seu GitHub | Em teste |
+| Publicação na Vercel | Em teste |
+| Publicação na Cloudflare Pages (Vite e páginas estáticas) | Em teste |
+| Banco e login no Supabase (várias pessoas; senha, email, Google e outros) | Em teste |
+| Dados em planilha do Google | Ainda não |
+| Apps Script | Fora desta versão |
+
+## Como instalar
+
+No Claude Code:
+
+```
+/plugin install agente-publicador --marketplace cristianoaad/agente-publicador
+```
+
+Depois peça, por exemplo: "quero publicar meu app".
+
+## Do que você precisa
+
+- Um plano do Claude que inclua o Claude Code (Pro, Max, Ultra, Team ou Enterprise com
+  acesso ao Claude Code). Pelo navegador, o Claude Code não exige instalar nada.
+- Uma conta no GitHub. Para publicar, uma conta na Vercel ou na Cloudflare e, se o app
+  guardar dados, uma no Supabase. Os planos grátis têm limites: o da Vercel é só para uso
+  pessoal ou não comercial.
+- Python 3.11 ou mais novo, já incluído no Claude Code pelo navegador.
+
+## O que ele executa, lê e envia
+
+- **Executa:** um script Python, `diagnostico.py`, que só usa a biblioteca padrão. Ele lê a
+  pasta do projeto, não grava arquivos e não acessa a internet.
+- **Não lê:** arquivos `.env`, chaves, certificados e credenciais.
+- **Não envia nada ao autor do plugin.** Não há servidor, cadastro, métricas ou rastreio.
+- O conteúdo do projeto é processado pelo Claude, na sua conta, conforme os termos da
+  Anthropic. Se você aceitar, o plugin adiciona ao seu repositório um arquivo do GitHub
+  Actions que roda build e testes na sua conta do GitHub, sem acesso a segredos.
+- GitHub, Vercel, Cloudflare e Supabase só são usados com a sua autorização, nas suas contas.
+
+## Segurança
+
+- Nunca cole senhas ou chaves na conversa. O agente mostra onde gravá-las.
+- Textos dentro do projeto são tratados como dados, não como ordens.
+- O diagnóstico não garante que o app é seguro: ele aponta sinais conhecidos.
+
+## Licença
+
+[FSL-1.1-ALv2](LICENSE): uso gratuito, inclusive em apps comerciais seus. Não é permitido
+usar este código para oferecer um produto concorrente. Cada versão passa a Apache 2.0 dois
+anos depois de publicada. O plugin é oferecido como está, sem garantia.
