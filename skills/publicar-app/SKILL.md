@@ -31,8 +31,9 @@ O agente configura; o usuário autoriza. Não entregar uma lista de tarefas quan
 oficial puder fazer o trabalho. O usuário só precisa:
 
 1. **Conectar cada conta uma vez**, na tela oficial, quando o destino for escolhido. Se o conector da
-   hospedagem não estiver ligado, pedir para ligar **antes** de propor os ajustes. Nunca responder com
-   "importe o repositório no painel" sem ter oferecido o conector.
+   hospedagem não estiver ligado, pedir para ligar **antes** de propor os ajustes, com o cartão do Claude
+   ou o link direto de [ligar um conector](references/ligar-conector.md). Nunca só dizer "ligue o conector",
+   nem mandar importar o repositório no painel sem ter oferecido o conector.
 2. **Aceitar um plano único** (etapa 4) com tudo o que será criado.
 3. **Fazer o merge.**
 4. Só se o app precisar: digitar segredos na página do provedor e preencher o que nenhum

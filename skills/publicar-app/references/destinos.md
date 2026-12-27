@@ -25,7 +25,7 @@ o usuário instala o app oficial da hospedagem no GitHub, só no repositório do
 { "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }] }
 ```
 
-Com o conector oficial da Vercel (`https://mcp.vercel.com`) ligado pelo usuário, criar o
+Com o conector oficial da Vercel ([como ligar](ligar-conector.md)), criar o
 projeto a partir do repositório (`create_git_project`) e acompanhar a publicação pelas
 ferramentas de leitura. Não usar envio direto de arquivos (`deploy_to_vercel`,
 `create_deployment`): a `main` deixaria de ser a fonte. Sem o conector, guiar por
@@ -59,11 +59,10 @@ confirmado em conta real**, então conferir cada resposta.
 
 **O que só o usuário faz, uma vez:**
 
-1. Ligar o conector **Cloudflare**, que está no diretório de conectores do Claude. Na autorização, usar o
-   mínimo e aceitar depois só: *Workers Scripts*, *Workers CI* e, com banco, *D1*, todos com escrita.
-2. Liberar o repositório para a Cloudflare em `https://github.com/settings/installations` → **Cloudflare
-   Workers and Pages** → **Configure**. Se o app não estiver lá, ou se a conta nunca publicou pelo GitHub, a
-   primeira ligação é pelo painel: Workers & Pages → Create application → GitHub.
+1. Ligar o conector **Cloudflare** e aceitar só as permissões *Workers Scripts*, *Workers CI* e, com banco,
+   *D1*. Entregar o cartão ou o link, conforme [ligar um conector](ligar-conector.md).
+2. Liberar o repositório para a Cloudflare no GitHub, pelo link da mesma página. Se a conta nunca publicou
+   pelo GitHub, a primeira ligação é pelo painel: Workers & Pages → Create application → GitHub.
 
 **O que o agente faz, depois do aceite do plano:**
 
@@ -103,7 +102,7 @@ wrangler: é segredo do projeto, digitado pelo usuário no painel.
 
 **Supabase:** o plano grátis tem limite de projetos ativos e pausa o projeto sem uso.
 
-- O conector oficial (`https://mcp.supabase.com/mcp`) cria projeto e aplica migrações.
+- O conector oficial ([como ligar](ligar-conector.md)) cria projeto e aplica migrações.
   Depois de criar, restringir ao projeto com `?project_ref=` e preferir `read_only=true`
   quando só for ler. Não usar em projeto que já tenha dados reais sem explicar o risco.
 - Mudanças no banco ficam em `supabase/migrations/`, no mesmo pull request, e só são
