@@ -3,7 +3,7 @@
 Plugin para o Claude que ajuda quem criou um app com IA (Lovable, Bolt, Claude,
 Cursor e parecidos) a colocá-lo na internet com segurança, mesmo sem saber programar.
 
-**Versão 0.6, em teste.** Use com projetos de exemplo antes de usar com um app importante.
+**Versão 0.7, em teste.** Use com projetos de exemplo antes de usar com um app importante.
 
 ## O que ele faz
 
@@ -71,7 +71,7 @@ Depois anexe o ZIP do seu app e peça, por exemplo: "quero publicar meu app".
 - **Cria no seu GitHub, com o seu aceite:** um repositório privado com os arquivos do projeto.
 - **Não lê:** arquivos `.env`, chaves, certificados e credenciais.
 - **O plugin não envia nada ao autor.** Não há cadastro, métricas ou rastreio.
-- **No chat comum**, usa o conector Agente Publicador, que é um servidor do autor, em teste fechado.
+- **No chat comum**, basta o conector, que já traz estas instruções atualizadas; o plugin é opcional. Usa o conector Agente Publicador, que é um servidor do autor, em teste fechado.
   O ZIP é aberto no seu aparelho e os arquivos passam pelo servidor até o seu GitHub, sem ficar
   guardados. O servidor guarda cifrado o acesso ao seu GitHub, que você pode revogar quando quiser.
   No Claude Code, esse servidor não é usado.

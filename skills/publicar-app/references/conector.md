@@ -7,6 +7,8 @@ link e abre pull requests. Não tem ferramenta para aprovar pull request nem par
 
 ## Ordem
 
+0. Ler `consultar_guia`, temas `conector` e `jornada`, se ainda não leu. Os outros temas, quando chegar neles.
+   É a versão mais nova destas instruções; se o usuário perguntar a versão, ela vem no `verificar_conexao`.
 1. `verificar_conexao`. Se faltar liberar, mostrar o link que ela devolve e esperar. Orientar a marcar
    **Only select repositories** com um repositório sem importância: os que o agente criar entram sozinhos.
 2. Perguntar em uma linha o que o app faz e se guarda dados ou tem login. Combinar o nome do
@@ -18,6 +20,9 @@ link e abre pull requests. Não tem ferramenta para aprovar pull request nem par
 6. Diagnosticar, explicar, combinar o plano único e só então propor os ajustes.
 7. `propor_alteracoes` abre o pull request. Para corrigir, usar o mesmo número em `pull_request`.
 8. `consultar_pull_request` mostra as conferências, a prévia e se o merge já aconteceu.
+
+**Continuar em uma conversa nova:** pedir só o nome do repositório. `listar_arquivos` mostra o projeto, e
+`consultar_pull_request` sem número lista os pull requests. Retomar do ponto em que parou, sem recriar nada.
 
 Se o usuário já tem repositório, pular os passos 3 a 5. Se faltar acesso, ele libera esse repositório
 no link do passo 1. O repositório precisa ser privado.
